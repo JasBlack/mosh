@@ -15,7 +15,7 @@ MOSH has two ways to do that:
 - **live cam**: the camera, mirrored like a mirror. On phones the camera key in the corner of the picture switches front and back.
 - **input b**: a second clip, camera or demo.
 - **cut to input b** (X): swaps the two without a clean frame. The picture of the first is worn by the second. Press it again to go back.
-- **motion comes from**: *input b* takes the movement of b and applies it to the picture of a. This is the way to mosh a still with a video.
+- **motion comes from**: *input b* holds the picture of a still and drags it around with the movement of b. This is the way to mosh a still with a video. *both* keeps a playing, moshed by its own movement, while b pushes it around on top. Where b is still, a repairs itself. Both need the motion blocks engine.
 
 ## Mosh
 

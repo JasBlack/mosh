@@ -51,8 +51,11 @@ void main(){
   o=vec4(b,bc,z);
 }`,
 
+// two inputs moving one picture: xy = both movements added up, zw = the first one alone (its new detail still belongs there)
+sum: `uniform sampler2D uT,uP; void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec2 a=texelFetch(uT,p,0).xy;o=vec4(a+texelFetch(uP,p,0).xy,a);}`,
+
 field: LEVEL + `uniform sampler2D F1,F2,F3,F4,F5,F6,F7,uOld;
-uniform float uSoft,uGain,uTurn,uGate,uGlide,uZoom,uSpin,uSwirl,uSwirlSize,uTime,uPushOn,uOwn,uScat; uniform vec2 uPush; uniform vec4 uHand; uniform float uHandR,uHandF,uScatPx;
+uniform float uSoft,uGain,uTurn,uGate,uGlide,uZoom,uSpin,uSwirl,uSwirlSize,uTime,uPushOn,uOwn,uScat; uniform float uBoth; uniform vec2 uPush; uniform vec4 uHand; uniform float uHandR,uHandF,uScatPx;
 vec4 near(float L,vec2 p){ivec2 i=ivec2(p/exp2(max(L,1.)));
  if(L<1.5)return texelFetch(F1,i,0);if(L<2.5)return texelFetch(F2,i,0);if(L<3.5)return texelFetch(F3,i,0);if(L<4.5)return texelFetch(F4,i,0);if(L<5.5)return texelFetch(F5,i,0);if(L<6.5)return texelFetch(F6,i,0);return texelFetch(F7,i,0);}
 vec4 lin(float L,vec2 p){float s=exp2(max(L,1.));
@@ -79,10 +82,10 @@ void main(){
   if(uHandF>0.){vec2 a=uHand.xy,d=uHand.zw;float l=max(dot(d,d),1e-3),t=clamp(dot(c-a,d)/l,0.,1.);float w=1.-smoothstep(uHandR*.55,uHandR,length(c-a-d*t));v+=d*w*uHandF;}
   vec2 old=texelFetch(uOld,ivec2(gl_FragCoord.xy),0).xy*uGlide;
   if(dot(old,old)>dot(v,v))v=old;
-  o=vec4(clamp(v,-400.,400.),raw);
+  o=vec4(clamp(v,-400.,400.),uBoth>.5?f.zw:raw);
 }`,
 
-mosh: LEVEL + `uniform sampler2D uS,uC,uM,uMP,uField;
+mosh: LEVEL + `uniform sampler2D uS,uC,uM,uMP,uField,uFb; uniform float uKeep,uFbL;
 uniform float uSoft,uDetail,uCrush,uHeal,uLoss,uFresh,uSpill,uChroma,uEdge,uFreeze,uAmt,uJit,uFirst,uSnap;
 vec2 wrap(vec2 p){ if(uEdge>1.5){vec2 m=mod(p,2.*R);return min(m,2.*R-m-1e-3);} if(uEdge>.5)return mod(p,R); return clamp(p,vec2(0),R-.01); }
 vec4 cat(vec2 p){ // Catmull-Rom, so soft smears stay crisp for hundreds of ticks
@@ -111,6 +114,9 @@ void main(){
   vec3 n=s.rgb+r*uDetail*(1.-uFreeze);
   n=mix(n,cur.rgb,uHeal);
   if(hash(vec3(bid+9.,uTick*.61+L))<uFresh)n=cur.rgb;
+  if(uKeep>0.){ // two inputs: the first one keeps playing, so its blocks are sent again, often where the second is still and rarely where it pushes
+    float bs=exp2(max(L,3.)); vec2 kb=floor(p/bs); float w=length(texelFetch(uFb,ivec2(clamp((kb+.5)*bs,vec2(0),R-1.)/exp2(uFbL)),0).xy);
+    if(hash(vec3(kb+23.,uTick*.47+L))<uKeep*mix(1.,.18,smoothstep(.3,1.5,w)))n=cur.rgb; }
   float a=max(m,s.a*uSpill); if(a<.004)a=0.;
   o=vec4(clamp(mix(cur.rgb,n,a),-.05,1.05),a);
 }`,
@@ -159,7 +165,7 @@ class Engine {
     if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('nofloat');
     gl.getExtension('OES_texture_float_linear');
     this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
-    this.prog = {}; this.tick = 0; this.W = this.H = 0; this.time = 0; this.diffAvg = 0.02; this.needFirst = true; this.holdTex = new Map();
+    this.prog = {}; this.tick = 0; this.W = this.H = 0; this.time = 0; this.diffAvg = { A: .02, B: .02 }; this.needFirst = true; this.holdTex = new Map();
     gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   }
   program(n) {
@@ -192,11 +198,12 @@ class Engine {
   resize(W, H) {
     if (W === this.W && H === this.H) return;
     for (const k of ['A', 'B']) if (this[k]) { this.drop(this[k].cur); this.drop(this[k].prev); }
-    for (const x of [...(this.F || []), ...(this.S || []), ...(this.Fl || []), ...(this.acc || []), ...(this.h || []), this.small, this.tiny, this.out, ...[...this.holdTex.values()].flat()]) this.drop(x);
+    for (const x of [...(this.F || []), ...(this.F2 || []), ...(this.Fs || []), ...(this.S || []), ...(this.Fl || []), ...(this.acc || []), ...(this.h || []), this.small, this.tiny, this.out, ...[...this.holdTex.values()].flat()]) this.drop(x);
     this.holdTex.clear(); this.W = W; this.H = H;
     const T = (w, h, ...a) => this.tex(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)), ...a);
     this.A = { cur: T(W, H, 0, 1), prev: T(W, H, 0, 1), n: 0 }; this.B = { cur: T(W, H, 0, 1), prev: T(W, H, 0, 1), n: 0 };
     this.F = [null]; for (let l = 1; l <= LV; l++) this.F.push(T(W / 2 ** l, H / 2 ** l, 1));
+    this.F2 = this.Fs = null; // made when two inputs move the picture together
     this.S = [T(W, H, 1), T(W, H, 1)]; this.Fl = [T(W / 2, H / 2, 1), T(W / 2, H / 2, 1)];
     this.acc = [T(W, H, 0, 0), T(W, H, 0, 0)]; this.h = [T(W / 2, H / 2, 0), T(W / 2, H / 2, 0), T(W / 2, H / 2, 0)];
     this.small = T(16, 9, 0); this.tiny = T(48, 27, 0); this.out = T(W, H, 0); this.mask = this.acc[0]; this.needFirst = true; this.pass('fill', this.mask, { uV: [1, 0, 0, 1] });
@@ -220,15 +227,20 @@ class Engine {
     const gl = this.gl, c = this[ch]; this.pass('diff', this.small, { uC: c.cur, uP: c.prev });
     const n = 16 * 9 * 4, d = this.px || (this.px = new Uint8Array(n)); gl.readPixels(0, 0, 16, 9, gl.RGBA, gl.UNSIGNED_BYTE, d);
     let s = 0; for (let i = 0; i < n; i += 4) s += d[i] + d[i + 1] + d[i + 2]; s /= 16 * 9 * 3 * 255;
-    const cut = s > .028 && s > this.diffAvg * 4; if (!cut) this.diffAvg += (s - this.diffAvg) * .12; this.lastDiff = s; return cut;
+    const cut = s > .028 && s > this.diffAvg[ch] * 4; if (!cut) this.diffAvg[ch] += (s - this.diffAvg[ch]) * .12; this.lastDiff = s; return cut;
   }
   still(ch) { const c = this[ch]; this.pass('copy', c.prev, { uT: c.cur }); this.gl.bindTexture(this.gl.TEXTURE_2D, c.prev.t); this.gl.generateMipmap(this.gl.TEXTURE_2D); }
   // min: the smallest block size anything needs (as a level). The small levels are by far the slowest, so they are only worked out when used
-  estimate(ch, min = 1) {
+  estimate(ch, min = 1, F = this.F) {
     if (min > 7) return;
-    const c = this[ch], F = this.F, S = [this.W, this.H];
+    const c = this[ch], S = [this.W, this.H];
     for (let l = 6; l >= Math.min(6, min); l--) this.pass('estimate', F[l], { uC: c.cur, uP: c.prev, uPar: l < 6 ? F[l + 1] : F[1], S, uCell: 2 ** l, uLod: Math.max(l - 2, 0), uTop: l === 6 ? 1 : 0, uUp: 0, uBias: .006, uReach: 16, uFine: l >= 3 ? 4 : 2 });
     this.pass('estimate', F[7], { uC: c.cur, uP: c.prev, uPar: F[6], S, uCell: 128, uLod: 5, uTop: 0, uUp: 1, uBias: .006, uReach: 0 });
+  }
+  // the movement of A and of B, kept apart in F and F2, added up in Fs
+  estimateBoth(min) {
+    if (min > 7) return; if (!this.F2) { const G = () => this.F.map(x => x && this.tex(x.w, x.h, 1)); this.F2 = G(); this.Fs = G(); }
+    this.estimate('A', min); this.estimate('B', min, this.F2); for (let l = Math.min(6, min); l <= LV; l++) this.pass('sum', this.Fs[l], { uT: this.F[l], uP: this.F2[l] });
   }
   // parts: [{id, kind:'colour'|'light'|'motion'|'paint'|'shape'|'object'|'person', op:0 add|1 cut|2 keep, inv, grow, soft, tol, lo, hi, picks, size, tex, ...}]
   buildMask(parts, invert, carry = true) {
@@ -253,20 +265,20 @@ class Engine {
     if (invert) { this.pass('inv', b, { uT: a }); [a, b] = [b, a]; }
     this.mask = a; this.acc = [a, b];
   }
-  // one P-frame. P: the settings; st: {bloom, clean, skip (a cut: keep the old picture), motion:'A'|'B', hand}
+  // one P-frame. P: the settings; st: {bloom, clean, skip (a cut: keep the old picture), motion:'A'|'B'|'both', hand}
   step(P, st) {
     const M = this[st.motion === 'B' && this.B.n ? 'B' : 'A']; this.tick++; this.time += (P.swirlSpeed ?? .5) / 15;
     if (st.clean) this.needFirst = true;
     const push = P.pushMode === 'bloom' ? (st.bloom ? 1 : 0) : 1, k = this.H / 720, lv = { uMask: this.mask, uSize: P.size, uMix: P.mix, uTick: this.tick % 4096 };
-    const soft = P.size < .5 ? 1 : P.soft, ang = P.pushDir * Math.PI / 180, F = this.F;
+    const soft = P.size < .5 ? 1 : P.soft, ang = P.pushDir * Math.PI / 180, both = st.motion === 'both', F = both ? this.Fs : this.F, fb = Math.max(3, Math.min(6, Math.round(P.size)));
     // a bloom repeats one P-frame: the field is worked out on its first tick and then held
     if (!(st.bloom && this.held)) {
-      this.pass('field', this.Fl[1], { ...lv, F1: F[1], F2: F[2], F3: F[3], F4: F[4], F5: F[5], F6: F[6], F7: F[7], uOld: this.Fl[0], uSoft: soft, uGain: P.gain * (st.bloom ? P.bloomForce : 1), uTurn: P.turn * Math.PI / 180, uGate: P.gate * k, uOwn: st.skip ? 0 : 1,
+      this.pass('field', this.Fl[1], { ...lv, F1: F[1], F2: F[2], F3: F[3], F4: F[4], F5: F[5], F6: F[6], F7: F[7], uOld: this.Fl[0], uSoft: soft, uGain: P.gain * (st.bloom ? P.bloomForce : 1), uTurn: P.turn * Math.PI / 180, uGate: P.gate * k, uOwn: st.skip ? 0 : 1, uBoth: both ? 1 : 0,
       uGlide: this.needFirst ? 0 : st.bloom ? 0 : P.glide, uPush: [Math.cos(ang) * P.push * push * k, -Math.sin(ang) * P.push * push * k], uZoom: P.zoom * push * k, uSpin: P.spin * push * k, uSwirl: P.swirl * push * k, uSwirlSize: P.swirlSize, uTime: this.time, uScat: (P.scatter || 0) * push, uScatPx: 7 * k, uPushOn: P.pushMode === 'moving' ? 2 : 1,
       uHand: st.hand ? [st.hand.x, st.hand.y, st.hand.dx, st.hand.dy] : [0, 0, 0, 0], uHandR: (st.hand?.r || 0), uHandF: st.hand ? 1 : 0 });
       this.Fl.reverse(); }
     this.held = !!st.bloom;
-    this.pass('mosh', this.S[1], { ...lv, uS: this.S[0], uC: this.A.cur, uM: M.cur, uMP: M.prev, uField: this.Fl[0], uSoft: soft, uDetail: st.skip ? 0 : P.detail, uCrush: P.crush, uHeal: P.heal, uLoss: P.loss, uFresh: P.fresh, uSpill: P.spill, uChroma: P.chroma, uEdge: P.edge, uFreeze: st.bloom ? 1 : 0, uAmt: 1, uJit: (this.tick * .61803399) % 1, uFirst: this.needFirst ? 1 : 0, uSnap: P.snap ? 1 : 0 });
+    this.pass('mosh', this.S[1], { ...lv, uS: this.S[0], uC: this.A.cur, uM: M.cur, uMP: M.prev, uField: this.Fl[0], uSoft: soft, uDetail: st.skip ? 0 : P.detail, uCrush: P.crush, uHeal: P.heal, uLoss: P.loss, uFresh: P.fresh, uSpill: P.spill, uChroma: P.chroma, uEdge: P.edge, uFreeze: st.bloom ? 1 : 0, uAmt: 1, uJit: (this.tick * .61803399) % 1, uFirst: this.needFirst ? 1 : 0, uSnap: P.snap ? 1 : 0, uKeep: both && !st.bloom && !st.skip ? .11 : 0, uFbL: fb, uFb: both ? this.F2[fb] : null });
     this.S.reverse(); this.needFirst = false; this.shown = this.S[0];
   }
   // the real codec's decoded frame, shown through the mask
