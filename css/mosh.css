@@ -1,0 +1,55 @@
+/* MOSH on top of the family sheet (family.css is Fault's stylesheet, without its look thumbnails). */
+button.purple{background:linear-gradient(90deg,#8b6cff,#c855f5);color:#fff;border-color:#7a5cf0;box-shadow:0 2px 0 #3d2a8c;font-weight:600}
+button.purple:disabled{background:var(--key);color:var(--muted);border-color:var(--keyline);box-shadow:0 2px 0 var(--shadow);opacity:.6}
+.wide{width:100%}
+#cut{margin-top:8px;height:34px}
+#inputB{position:relative}
+.eyebrow em{font-style:normal;color:var(--accent2);float:right;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0}
+#inputB .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#inputB .row button{padding:0;font-size:9px}
+.other-side{font-size:9px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.duo select{width:100%}
+.capture-panel>button{width:100%;margin-bottom:7px}
+.capture-panel .panel-title>span{font-size:8px;letter-spacing:.04em;color:var(--accent2)}
+.presets .thumb{background-size:cover;background-position:center;background-color:#0b0b0c}
+.workbench{min-width:0}
+#monitor{touch-action:none;cursor:grab}#monitor.pushing{cursor:grabbing}
+body.selecting #monitor{cursor:crosshair}
+#overlay{position:absolute;pointer-events:none;z-index:2}
+.playback-row{gap:9px}.playback-row button{height:24px}
+#bloom{user-select:none;-webkit-user-select:none;touch-action:none}
+#bloom.on{background:linear-gradient(90deg,#8b6cff,#c855f5);color:#fff;border-color:#7a5cf0}
+body[data-tool-busy] #monitor{cursor:progress}
+/* segmented rows inside a control */
+.seg{display:flex;border:1px solid var(--keyline);border-radius:10px;background:var(--well);padding:3px;gap:2px}
+.seg button{flex:1;min-width:0;height:26px;padding:0 2px;border:0;box-shadow:none;border-radius:7px;background:transparent;color:var(--muted);font-size:9px}
+.seg button[aria-pressed=true]{color:var(--text);background:var(--key);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--accent)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9px;margin:0 0 13px;cursor:pointer}
+.toggle:last-child{margin-bottom:0}
+.switch{position:relative;width:30px;height:16px;min-width:30px;border-radius:9px;background:var(--well);border:1px solid var(--keyline);box-shadow:none;padding:0;flex:none}
+.switch::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.switch[aria-checked=true]{border-color:var(--accent)}.switch[aria-checked=true]::after{transform:translateX(14px);background:var(--accent);box-shadow:0 0 5px var(--accent)}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}.toolgrid button{height:30px;padding:0 4px}
+.toolgrid button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.toolgrid.small{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:0}.toolgrid.small button{font-size:9px;height:28px}
+.maskstat{font-size:9px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+/* selection layers */
+.layer{display:flex;align-items:center;gap:7px;height:34px;padding:0 7px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer;background:var(--well)}
+.layer.sel{border-color:var(--accent)}
+.layer .dot{width:22px;height:22px;min-width:22px;padding:0;border:0;background:none;box-shadow:none}.layer .dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ledoff)}.layer.live .dot::before{background:var(--accent);box-shadow:0 0 5px var(--accent)}
+.layer .nm{flex:1;min-width:0;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer .sw{display:flex;gap:2px}.layer .sw i{width:11px;height:11px;border-radius:3px;box-shadow:inset 0 0 0 1px #fff3}
+.layer select{height:22px;font-size:9px;padding:0 18px 0 7px;background-position:right 6px center;box-shadow:none;border-radius:7px}
+.layer .x{width:20px;height:20px;padding:0;min-width:20px;border:0;background:none;box-shadow:none;color:var(--muted);font-size:14px}.layer .x:hover{color:var(--text)}
+.layerset{border-top:1px solid var(--line);margin-top:10px;padding-top:13px}
+.picks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}.picks button{width:24px;height:24px;padding:0;border-radius:7px}
+.control.learn .control-top>span,.learn{color:var(--accent2)!important}.control.learn input{filter:drop-shadow(0 0 4px #8b6cff)}
+.control .cc{font-size:7px;color:var(--accent2);border:1px solid #8b6cff66;border-radius:3px;padding:0 3px;margin-left:5px}
+input:not([type=range]).field{font:10px 'IBM Plex Mono',monospace;color:var(--text);background:var(--well);border:1px solid var(--keyline);border-radius:9px;height:30px;padding:0 10px;width:100%}
+#guide .muted{font-size:9.5px}
+@media(max-width:700px),(orientation:landscape) and (max-height:520px){
+ .sheet-tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2px!important;margin:0 6px 8px!important}.sheet-tabs button{letter-spacing:.02em!important}
+ .playback-row{gap:6px!important}.playback-row button{height:30px!important;padding:0 9px}#play{width:32px}
+ .capture-panel>button,.toolgrid button,.seg button{height:34px}#sheetBody .presets{grid-template-columns:repeat(4,minmax(0,1fr))!important}#sheetBody .preset strong{font-size:8px!important}
+ #sheetBody .control-column{display:none}
+}
+@media (hover:none) and (pointer:coarse){footer.keys{display:none}}

@@ -1,0 +1,172 @@
+@font-face{font-family:Archivo;src:url('fonts/archivo-800.ttf') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-500.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-600.ttf') format('truetype');font-weight:600;font-display:swap}
+:root{color-scheme:dark;--accent:#39ff88;--accent2:#8b6cff;--case:#121314;--panel:#18191b;--line:#26272a;--key:#222326;--keyon:#1b1c1e;--keyline:#303135;--shadow:#070708;--text:#e4e4e1;--muted:#929399;--track:#2e2f33;--well:#141517;--ink:#e4e4e1;--inktext:#121314;--knob:#2c2d31;--ledoff:#34353a;--dotgrid:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAATElEQVR42u3OOQrAQAxDUSlp5v6ndROcRhcYM6TJf+DCAi8SAAB/5+lgd9+SVtqy/Uz2XMPjznGnVrJvHjhp9IDtllSSOlXJAADAthcsBBEI93xN9gAAAABJRU5ErkJggg==')}
+body[data-ui=light]{color-scheme:light;--case:#e7e7e4;--panel:#efefec;--line:#d6d6d2;--key:#fafaf8;--keyon:#ececea;--keyline:#cfcfcb;--shadow:#bdbdb8;--text:#1b1b1d;--muted:#686864;--track:#d0d0cc;--well:#e4e4e1;--ink:#1b1b1d;--inktext:#f2f2ef;--knob:#fafaf8;--ledoff:#cdcdc9;--dotgrid:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAUklEQVR42u3SPQrAMAhA4ZeGDl2a+5+za/qzeIJYWgLvA8FFURQkSZpciRhWE7Ur0IAN6MA10mRJbL7HAjXy8uUAr8mcoMcZbuAAzimfUJKk3z3AAQY6ol938gAAAABJRU5ErkJggg==')}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--dotgrid) 0 0/16px 16px,var(--case);color:var(--text);font:11px/1.4 'IBM Plex Mono',ui-monospace,Menlo,monospace;padding:12px;display:flex;flex-direction:column;gap:12px;overflow:hidden}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}button,select{font:500 10px 'IBM Plex Mono',monospace;color:var(--text);background:var(--key);border:1px solid var(--keyline);border-radius:9px;padding:0 10px;height:30px;box-shadow:0 2px 0 var(--shadow);cursor:pointer;white-space:nowrap}button:hover:not(:disabled),select:hover{border-color:var(--muted)}button:active{transform:translateY(1px);box-shadow:inset 0 1px 3px #0003}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}button:disabled,input:disabled{opacity:.4;cursor:default}button.primary{background:var(--accent);color:#0b0b0c;border-color:#24bc62;box-shadow:0 2px 0 #13743c;font-weight:600}select{appearance:none;background:var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%238c8c88'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:28px;box-shadow:none;min-width:0}header{height:42px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;padding:0 4px}.header-left,.header-right,.transport{display:flex;align-items:center;gap:8px;min-width:0}.header-left{gap:14px}.header-right{justify-content:flex-end}.brandbox{display:flex;align-items:baseline;gap:9px;flex:none}.brand{font:800 13px Archivo,sans-serif;letter-spacing:.32em;white-space:nowrap;cursor:default}.brand-ver{font:500 9px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;color:var(--muted);opacity:0;transition:opacity .15s;white-space:nowrap}.brand:hover+.brand-ver,.brand-ver:hover{opacity:1}.brand{display:inline-flex;align-items:center;gap:10px}.brand::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}.status{display:flex;align-items:center;gap:12px;font-size:9px;color:var(--muted)}.status span{display:flex;gap:6px;align-items:center}.led{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 4px #39ff8877}.status-hd{color:var(--accent2)}.led.off{background:var(--ledoff);box-shadow:none}body:has(#record.recording) .rec-status .led{background:#ff3b30;box-shadow:0 0 5px #ff3b30}body:has(#record.recording) .rec-status{color:var(--text)}.transport button{height:34px;min-width:60px}.record-key{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--inktext);border-color:var(--ink)}.rec-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;flex:none}.recording .rec-dot{background:#ff3b30;opacity:1;box-shadow:0 0 5px rgba(255,59,48,.8);animation:recpulse 1.2s ease-in-out infinite}@keyframes recpulse{50%{opacity:.45}}.icon-key{width:32px;padding:0;font-size:16px}.tabs{display:flex;border:1px solid var(--keyline);border-radius:10px;background:var(--well);padding:3px;gap:3px}.tabs button{height:27px;padding:0 8px;font-size:9px;border:0;box-shadow:none;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}.tabs button:before{content:'';width:4px;height:4px;border-radius:50%;background:transparent}.tabs button.selected{color:var(--text);background:var(--key);box-shadow:0 1px 0 var(--shadow),0 0 0 1px var(--keyline)}.tabs button.selected:before{background:var(--accent);box-shadow:0 0 4px #39ff8877}main{display:grid;grid-template-columns:268px minmax(0,1fr) 282px;gap:12px;min-height:0;flex:1}.source-column,.control-column{display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--keyline) transparent}.panel,.control-group{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 12px;flex:none}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:9px;letter-spacing:.2em;text-transform:uppercase}.panel-title b{font-weight:600;display:flex;gap:8px;align-items:center}.panel-title>span{font-size:7px;color:var(--muted);letter-spacing:.15em}.open-row{display:flex;gap:7px}.open-key{flex:1;min-width:0;height:36px;font-size:10px}.camera-key{flex:none;height:36px;font-size:10px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.camera-key:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ledoff)}.camera-key.on{border-color:var(--accent);color:var(--text)}.camera-key.on:before{background:var(--accent);box-shadow:0 0 5px var(--accent)}.source-panel select{width:100%;margin-top:9px}.source-secondary{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.eyebrow{display:block;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.row{display:flex;gap:7px}.row>*{min-width:0;flex:1}.row button{font-size:9px;padding:0 7px;overflow:hidden;text-overflow:ellipsis}.hint{font-size:8px;color:var(--muted);margin:10px 0 0;line-height:1.6}.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.preset{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:4px;border-radius:10px;box-shadow:none;color:var(--muted);text-align:left}.preset .thumb{position:relative;display:block;aspect-ratio:1;border-radius:7px;background:var(--well) center/cover no-repeat}.preset .caption{display:block;padding:0 3px 2px}.preset strong{display:block;font-size:8.5px;font-weight:500;line-height:1.3;text-transform:lowercase;white-space:normal}.preset .num{position:absolute;top:4px;left:4px;padding:1px 4px;border-radius:4px;background:#0b0b0cb3;color:#e4e4e1;font-size:7px;letter-spacing:.04em}.preset.selected{color:var(--text);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.preset.selected .num{color:var(--accent)}.capture-spec{display:flex;justify-content:space-between;font-size:9px;color:var(--accent2)}#recInfo{font-size:8px;line-height:1.7;margin:9px 0;color:var(--muted)}#recordLive,#recordExact{width:100%;font-size:9px;margin-bottom:4px}#takes a{display:block;padding:9px 0;color:var(--accent);font-size:9px;overflow-wrap:anywhere}.family-note{padding:12px 4px;color:var(--text);font-size:9px;letter-spacing:.12em}.family-note span{color:var(--muted);font-size:8px;letter-spacing:0}.family-note small{display:block;color:var(--muted);font-size:8px;letter-spacing:.04em;margin-top:5px}.workbench{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}.monitor-top{display:flex;justify-content:space-between;align-items:center;padding:0 5px;height:20px;flex:none;font-size:8px;color:var(--muted);letter-spacing:.07em}.monitor-top b{font-weight:400;color:var(--text);text-transform:lowercase}.monitor-top .led{margin-right:6px}.monitor{position:relative;min-height:180px;flex:1;display:flex;align-items:center;justify-content:center;background:#0b0b0c;border-radius:12px;overflow:hidden;padding:12px}.monitor canvas{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;border-radius:3px}.monitor:fullscreen{padding:0;border-radius:0;width:100vw;height:100vh}.playback-row{display:flex;align-items:center;gap:10px;flex:none;height:29px;font-size:9px;color:var(--muted)}.playback-row input{flex:1;min-width:0}#bypass{height:25px;font-size:9px;padding:0 9px}#bypass.on{border-color:var(--accent2);color:var(--accent2)}.lcd{border-radius:8px;background:#0b0b0c;color:var(--accent);padding:7px 10px;display:flex;justify-content:space-between;gap:12px;font-size:8px;min-width:0}.lcd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcd span:last-child{color:#85858a}footer.keys{flex:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:8.5px;color:var(--muted);letter-spacing:.08em;padding:2px 4px}kbd{display:inline-block;min-width:14px;padding:0 4px;margin:0 1px;border-radius:3px;border:1px solid var(--keyline);background:var(--key);box-shadow:0 1px 0 var(--shadow);font:500 8.5px/14px 'IBM Plex Mono',ui-monospace,monospace;color:var(--text);text-align:center}@media (hover:none) and (pointer:coarse){footer.keys{display:none}}.inspector-head{position:sticky;top:0;z-index:2}.inspector-head .panel-title{margin-bottom:10px}.tube-types{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tube-types button{height:30px;font-size:9px;padding:0 6px;overflow:hidden;text-overflow:ellipsis}.tube-types button.on{background:var(--keyon);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.mini{height:22px;font-size:8px;padding:0 7px;box-shadow:none}.tabs button{flex:1;padding:0 2px;gap:3px;font-size:8.5px}.part-swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}.part-swatch{height:34px;padding:0;font-size:9px;background:var(--c,#333);color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;border-color:var(--keyline)}.part-swatch.on{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}body.selecting .monitor canvas{cursor:crosshair}.control-group{margin-bottom:8px}.group-title{font-size:9px;letter-spacing:.14em;font-weight:500;margin:0 0 6px;color:var(--text)}.group-hint{font-size:8px;line-height:1.6;color:var(--muted);margin:0 0 14px}.control{margin:0 0 14px}.control:last-child{margin-bottom:0}.control-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9px;margin-bottom:5px}.control-top>span{text-transform:lowercase}.control output{font-size:9px;color:var(--accent2);font-weight:500}.control input,input[type=range]{display:block;appearance:none;-webkit-appearance:none;width:100%;height:15px;background:transparent;margin:0;cursor:pointer;accent-color:var(--accent)}input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--pct,0%),var(--track) var(--pct,0%))}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--knob);box-shadow:0 1px 3px #0005,inset 0 0 0 1px var(--keyline);margin-top:-5px}input[type=range]::-moz-range-track{height:2px;background:var(--track)}input[type=range]::-moz-range-progress{height:2px;background:var(--accent)}input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;border:1px solid var(--keyline);background:var(--knob)}#dropHint{position:absolute;inset:8px;display:grid;place-items:center;background:#121914e8;border:2px dashed var(--accent);border-radius:9px;color:var(--accent);font-size:12px;letter-spacing:.08em;z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}body.drag #dropHint{opacity:1;visibility:visible}#dropHint .drop-b,body.drag-b #dropHint .drop-a{display:none}body.drag-b #dropHint .drop-b{display:inline}body.drag-b #dropHint{border-color:var(--accent2);color:var(--accent2)}body.drag .source-secondary{outline:1px dashed var(--keyline);outline-offset:4px;border-radius:6px}body.drag-b .source-secondary{outline-color:var(--accent2)}dialog{max-width:610px;width:90vw;max-height:85vh;overflow:auto;border:1px solid var(--keyline);border-radius:12px;background:var(--panel);color:var(--text);padding:32px;box-shadow:0 12px 50px #0007}dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}dialog h1{font:800 26px/1.25 Archivo,sans-serif;letter-spacing:-.03em}dialog h3{color:var(--accent2);font-size:11px}dialog p{font-size:11px;line-height:1.8;color:var(--muted)}dialog strong{color:var(--text)}.close{position:absolute;right:10px;top:10px;font-size:19px;height:28px;padding:0 8px;box-shadow:none}.muted{font-size:9px!important}@keyframes pulse{50%{opacity:.4}}@media(min-width:1550px){main{grid-template-columns:280px minmax(0,1fr) 310px}.control-group{padding:15px}.control{margin-bottom:18px}}@media(max-width:1150px){main{grid-template-columns:220px minmax(0,1fr) 250px}.status{display:none}.header-left{gap:9px}.panel,.control-group{padding:11px 10px}.panel-title>span{font-size:6px}}@media(max-width:850px){body{overflow:auto;height:auto;min-height:100%;padding:10px}header{grid-template-columns:1fr auto;height:auto;row-gap:10px}.transport{grid-row:2;grid-column:1/-1;justify-content:center}.header-right{grid-column:2;grid-row:1}main{grid-template-columns:220px minmax(0,1fr);flex:none;min-height:0}.source-column{grid-column:1;grid-row:1;overflow:visible}.workbench{grid-column:2;grid-row:1;min-height:450px;position:sticky;top:10px;align-self:start;height:calc(100vh - 120px)}.control-column{grid-column:1/-1;overflow:visible}.inspector-head{position:static}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.control-group{margin:0}.lcd span:last-child{display:none}.monitor{padding:5px}}
+
+body.paused .status .led{background:var(--keyline);box-shadow:none}body[data-ui=light] .control output{color:#7943b3}body[data-ui=light] #takes a{color:#14753a}
+@media(max-width:700px),(orientation:landscape) and (max-height:520px){
+body{padding:8px;gap:8px}
+header{grid-template-columns:1fr auto;row-gap:8px;padding:0}
+.brand{font-size:13px;letter-spacing:.2em}.header-right{gap:4px}.icon-key{width:30px;height:30px;font-size:14px}#help{height:30px;padding:0 8px}
+.transport{gap:6px}.transport button{flex:1;min-width:0;height:32px;font-size:9px;padding:0 6px}
+main{display:flex;flex-direction:column;gap:8px}
+.source-column,.control-column{display:contents}
+.workbench{order:0;position:static;height:auto;min-height:0;align-self:stretch;gap:4px}
+.monitor{flex:none;height:auto;min-height:0;aspect-ratio:var(--ar,16/9);max-height:56vh;padding:0;border-radius:9px}
+.playback-row{height:24px;gap:8px}#bypass{height:22px}
+footer.keys{display:none}
+.looks-panel{order:1}.source-panel{order:2}.inspector-head{order:3}#controls{order:4}.memory-panel{order:5}.capture-panel{order:6}
+.panel,.control-group{padding:9px 10px;border-radius:10px}
+.panel-title{margin-bottom:8px}.panel-title>span{display:none}
+.hint{display:none}
+.presets{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.preset{padding:2px;gap:2px;border-radius:7px}.preset .thumb{border-radius:5px}.preset .num{display:none}
+.preset .caption{padding:0 1px 1px}.preset strong{font-size:7px;line-height:1.15;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.source-panel select{margin-top:7px;height:30px}.source-secondary{margin-top:9px;padding-top:9px}.source-secondary .eyebrow{margin-bottom:6px}
+.source-panel .row{flex-wrap:nowrap}.source-panel .row>*{flex:1 1 0}
+#controls{display:flex;flex-direction:column;gap:8px}.control-group{margin:0}
+/* folds, as in xenoglot: a panel title opens and closes its panel */
+.panel.foldable>.panel-title{cursor:pointer;margin-bottom:0}.panel.foldable:not(.folded)>.panel-title{margin-bottom:8px}
+.panel.foldable>.panel-title b:before{content:'\203A';display:inline-block;color:var(--accent);font-size:12px;margin-right:2px;transition:transform .15s;transform:rotate(90deg)}
+.panel.foldable.folded>.panel-title b:before{transform:none}
+.panel.folded>*:not(.panel-title){display:none}
+body.console-folded #controls{display:none}.monitor-top{display:none}.control-group.foldable>.group-title{cursor:pointer;display:flex;align-items:center;gap:4px;margin-bottom:0}.control-group.foldable:not(.folded)>.group-title{margin-bottom:6px}.control-group.foldable>.group-title:before{content:'\203A';color:var(--accent);font-size:12px;transition:transform .15s;transform:rotate(90deg)}.control-group.foldable.folded>.group-title:before{transform:none}.control-group.folded>*:not(.group-title){display:none!important}
+
+}
+.tabs button{position:relative;padding-top:3px}.tabs button:before{position:absolute;left:50%;top:3px;margin-left:-2px}.camera-key{padding:0 12px}.camera-key:before{position:static;margin:0;flex:none}
+.transport .open-key,.transport .camera-key{height:34px;flex:none}.transport .open-key{padding:0 14px}.play-key{height:22px;width:28px;min-width:0;padding:0;font-size:9px}.play-key.on{border-color:var(--accent);color:var(--accent)}
+@media(max-width:700px),(orientation:landscape) and (max-height:520px){.transport .open-key{flex:1.7;padding:0 6px}.transport .camera-key,.transport .record-key{flex:1}.transport button{font-size:9px}}
+@media(max-width:700px),(orientation:landscape) and (max-height:520px){.playback-row{height:32px}.playback-row input[type=range]{height:30px}.playback-row input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-8px}.playback-row input[type=range]::-moz-range-thumb{width:18px;height:18px}}
+
+/* Phones: the picture fills the top; the settings live in a bottom sheet with one tab per section (built by app.js).
+   The sheet's tabs are a segmented tray, as in xenoglot. Desktop never shows the sheet. */
+#sheet{display:none}
+@media(max-width:700px),(orientation:landscape) and (max-height:520px){
+body.sheet-on{height:100dvh;min-height:0;overflow:hidden;padding-bottom:0}
+body.sheet-on main{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+body.sheet-on .workbench{flex:1;min-height:0;display:flex;flex-direction:column}
+body.sheet-on .monitor{flex:1;min-height:0;aspect-ratio:auto;max-height:none}
+body.sheet-on .inspector-head{display:none}
+body.sheet-on #sheet{display:flex;flex-direction:column;flex:none;height:var(--sheet,46dvh);margin:0 -8px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -10px 24px #0006;overflow:hidden;transition:height .18s}
+body.sheet-on #sheet.dragging{transition:none}
+.sheet-grab{flex:none;height:18px;display:grid;place-items:center;cursor:grab;touch-action:none}.sheet-grab:before{content:'';width:38px;height:4px;border-radius:2px;background:var(--keyline)}
+.sheet-tabs{flex:none;display:flex;gap:4px;margin:0 10px 8px;padding:4px;border:1px solid var(--keyline);border-radius:12px;background:var(--well);overflow-x:auto;scrollbar-width:none}.sheet-tabs::-webkit-scrollbar{display:none}
+.sheet-tabs button{flex:none;min-width:70px;height:34px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;box-shadow:none;color:var(--muted);font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.sheet-tabs button.on{background:var(--key);border-color:var(--accent);color:var(--text);box-shadow:0 1px 0 var(--shadow)}
+#sheetBody{flex:1;min-height:0;overflow-y:auto;padding:0 10px 16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+#sheetBody>*{display:none}#sheetBody>.sec-on{display:flex}#sheetBody>.panel.sec-on{display:block}
+#sheetBody .panel{margin:0}#sheetBody .panel>.panel-title{display:none}
+#sheetBody #controls.sec-on{display:flex;flex-direction:column;gap:8px}
+
+.sheet-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.sheet-tabs button{min-width:0;height:28px;padding:0 2px;font-size:8.5px;letter-spacing:.1em}
+body.sheet-on #sheet{height:var(--sheet,54dvh)}body.sheet-on.tall-src #sheet{height:var(--sheet,38dvh)}#sheetBody .blendrow{position:static;box-shadow:none;margin-top:8px}#sheetBody .presets{gap:4px;grid-template-columns:repeat(6,minmax(0,1fr))}#sheetBody .preset strong{font-size:6px}
+}
+.preset.edited .caption strong:after{content:' ·';color:var(--accent2)}
+#resetLook{display:none}@media(max-width:700px),(orientation:landscape) and (max-height:520px){#sheetBody #resetLook{display:inline-flex;width:100%;margin-top:8px}}
+/* Messages sit in the top bar, between the name and the keys, never over the picture. */
+.header-left{min-width:0}
+#toast{flex:1;min-width:0;display:flex;align-items:center;gap:7px;font-size:8.5px;letter-spacing:.04em;color:var(--muted);opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.visible{opacity:1}
+#toast .msg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast .busy{display:none;flex:none}
+#toast.loading .busy{display:block}
+#toast.loading .msg{color:var(--text)}
+/* loading indicator: a red, green and blue phosphor stripe lighting in turn. It animates opacity only, which the
+   browser runs off the main thread, so it keeps moving while the page is busy. */
+#toast.loading .busy{display:flex}
+.busy{gap:1.5px;align-items:center;height:11px}
+.busy b{width:3px;height:11px;border-radius:1px;opacity:.18;animation:busytri 1.05s steps(1) infinite;will-change:opacity}
+.busy b:nth-child(1){background:#ff3b30}.busy b:nth-child(2){background:var(--accent);animation-delay:.35s}.busy b:nth-child(3){background:#3a7bff;animation-delay:.7s}
+@keyframes busytri{0%{opacity:1}33%{opacity:.18}}
+@media(max-width:700px),(orientation:landscape) and (max-height:520px){#toast{font-size:8px;margin-left:4px}}
+
+.blendrow{display:flex;align-items:stretch;gap:8px;margin-top:10px;position:sticky;bottom:0;z-index:3;background:var(--panel);box-shadow:0 -8px 10px var(--panel)}#blendMode{flex:0 0 auto;height:30px;padding:0 12px;font-size:9px}#blendMode.on{color:var(--accent);border-color:var(--accent)}.blendbar{display:flex;flex:1;min-width:0;align-items:stretch;height:30px;border-radius:9px;overflow:hidden;border:1px solid var(--keyline);touch-action:none;user-select:none}.blendbar[hidden]{display:none}
+.blendbar .seg{min-width:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:var(--text);border-top:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--panel))}
+.blendbar .seg.s1{border-top-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 26%,var(--panel))}.blendbar .seg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.blendbar .grip{flex:0 0 14px;margin:0 -5px;z-index:1;cursor:ew-resize;position:relative}.blendbar .grip:after{content:'';position:absolute;left:5px;top:5px;bottom:5px;width:4px;border-radius:2px;background:var(--knob,#bbb)}
+
+.cam-flip{position:absolute;right:8px;bottom:8px;width:38px;height:38px;min-width:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#000b;color:#fff;border:1px solid #fff3;box-shadow:0 2px 8px #0008;z-index:4;backdrop-filter:blur(4px)}.cam-flip[hidden]{display:none}.cam-flip .led{fill:var(--accent);stroke:none;filter:drop-shadow(0 0 2px var(--accent))}.cam-flip:active{transform:scale(.94)}
+
+#toast.linked{pointer-events:auto}#toast .msg a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+dialog.viewer{padding:14px;max-width:min(92vw,900px);width:auto}dialog.viewer #viewerBody{display:flex;justify-content:center;margin:26px 0 12px}dialog.viewer video,dialog.viewer img{display:block;max-width:100%;max-height:66vh;border-radius:6px;background:#000}.viewer-keys{display:flex;gap:8px}.viewer-keys button{flex:1;height:36px}#viewerSave{color:var(--accent);border-color:var(--accent)}#viewerSave[hidden]{display:none}
+
+/* Phone held sideways: one slim header row, the picture on the left, the sheet as a panel on the right. */
+@media(orientation:landscape) and (max-height:520px){
+body{padding:6px 8px 0;gap:6px}
+header{display:flex;align-items:center;gap:8px;row-gap:0}
+header .transport{order:2;flex:1;max-width:430px;margin:0 auto}header .header-right{order:3}
+#toast{position:absolute;left:8px;right:8px;bottom:2px;margin:0;z-index:5;justify-content:center;background:var(--case);border-radius:6px;padding:2px 6px;width:max-content;max-width:52vw}
+body.sheet-on main{flex-direction:row;gap:8px}
+body.sheet-on .workbench{flex:1;min-width:0;padding-bottom:6px}
+body.sheet-on #sheet,body.sheet-on.tall-src #sheet{width:44%;flex:none;height:auto;align-self:stretch;margin:0 -8px 0 0;border-radius:14px 0 0 0;border-right:0}
+.sheet-grab{display:none}.sheet-tabs{margin:8px}
+}
+/* JAS.BLACK family links (option A): one eye key at the end of the header opens a menu with the updates sign-up,
+   Support on Ko-fi and jas.black; plus the message after an export */
+.jb-menu-wrap{position:relative;display:inline-flex;flex:none}
+/* the eye sits in one of Fault's own icon keys (.icon-key: same size, border and shadow as fullscreen / theme) */
+.jb-eye-btn svg{width:20px;height:20px;overflow:visible;display:block;flex:none}
+.jb-eye-btn[aria-expanded=true]{border-color:var(--muted)}
+/* the eye: tentacles sway each on its own beat while the ring turns once every 24 s; the haze breathes */
+.jbe-arms{transform-box:view-box;transform-origin:32px 32px;animation:jbe-turn 24s linear infinite}
+.jbe-arm{transform-box:view-box;transform-origin:32px 17px;animation:jbe-sway 4.4s ease-in-out infinite}
+.jbe-arms>g:nth-child(2) .jbe-arm{animation-delay:-.7s}.jbe-arms>g:nth-child(3) .jbe-arm{animation-delay:-1.5s}
+.jbe-arms>g:nth-child(4) .jbe-arm{animation-delay:-2.2s}.jbe-arms>g:nth-child(5) .jbe-arm{animation-delay:-2.9s}.jbe-arms>g:nth-child(6) .jbe-arm{animation-delay:-3.7s}
+.jbe-glow{transform-box:view-box;transform-origin:32px 32px;animation:jbe-glow 4.4s ease-in-out infinite}
+@keyframes jbe-turn{to{transform:rotate(360deg)}}
+@keyframes jbe-sway{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+@keyframes jbe-glow{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.85;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.jbe-arms,.jbe-arm,.jbe-glow{animation:none}}
+/* the eye's menu */
+.jb-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:1000;width:min(270px,calc(100vw - 32px));background:var(--panel,#18191b);border:1px solid var(--line,#26272a);border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.45);text-align:left;font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:none;letter-spacing:0}
+.jb-menu[hidden]{display:none}
+.jb-menu hr{border:0;border-top:1px solid var(--line,#26272a);margin:4px 6px}
+.jb-mi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--text,#e4e4e1);text-decoration:none;font-size:11px;line-height:1.35;letter-spacing:.03em}
+a.jb-mi:hover,a.jb-mi:focus-visible{background:var(--key,#222326);outline:none}
+.jb-mi small{display:block;color:var(--muted,#8a8b90);font-size:10px;letter-spacing:.02em}
+.jb-mi-h{padding-bottom:6px}
+.jb-ic{width:14px;height:14px;flex:none}
+.jb-mail{color:#39ff88}.jb-heart{color:#ff5fa2}
+.jb-pop-row{margin:0 10px!important}
+.jb-pop-note{margin:6px 10px 6px!important}
+.jb-pop-row{display:flex;gap:6px}
+.jb-pop-row input{flex:1;min-width:0;font:11px 'IBM Plex Mono',ui-monospace,monospace;color:var(--text,#e4e4e1);background:var(--well,#141517);border:1px solid var(--keyline,#303135);border-radius:6px;padding:7px 9px}
+.jb-pop-row input{text-align:center}.jb-pop-note:empty{display:none}
+.jb-pop-note a{color:#39ff88;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+.jb-pop-row input::placeholder{font-size:11px;color:var(--muted,#6f7074)}
+.jb-go{font:500 10px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#39ff88;color:#06140c;border:0;border-bottom:2px solid #1c9a55;border-radius:6px;padding:0 12px;cursor:pointer}
+.jb-go:disabled{opacity:.5;cursor:default}
+.jb-pop-note{font-size:9px;letter-spacing:.06em;color:var(--muted,#6f7074);text-transform:none}
+.jb-pop-note.ok{color:#39ff88}.jb-pop-note.err{color:#ff8a8a}.jb-pop-note.ok>b{display:block;font-size:11px;margin-bottom:4px}.jb-okline{display:block;color:var(--text,#e9e9e6);margin-top:2px}
+/* the message after an export */
+.jb-tag{position:fixed;left:16px;bottom:16px;z-index:1000;max-width:min(360px,calc(100vw - 32px));display:flex;gap:10px;align-items:flex-start;background:var(--panel,#18191b);border:1px solid var(--line,#26272a);border-radius:10px;padding:12px 12px 12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.45);font:12px/1.5 'IBM Plex Mono',ui-monospace,Menlo,monospace;color:var(--text,#e4e4e1);transition:opacity .3s,transform .3s}.jb-tag::before{content:'';flex:none;width:6px;height:6px;margin-top:6px;border-radius:50%;background:#8b6cff;box-shadow:0 0 6px #8b6cff}
+.jb-tag[hidden]{display:none}
+.jb-tag.out{opacity:0;transform:translateY(8px)}
+.jb-tag b{font-weight:600}
+.jb-tag button{background:none;border:0;color:var(--muted,#8a8b90);font:14px/1 'IBM Plex Mono',monospace;cursor:pointer;padding:0 0 0 4px}
+.jb-go{height:auto;box-shadow:none}.jb-go:active{box-shadow:none}.jb-tag button{height:auto;box-shadow:none}
+/* phones: the version number only appears on hover, which a phone can't do; its unseen width goes to the top-bar message,
+   which the eye key would otherwise squeeze */
+@media (max-width:560px){.brand-ver{display:none}}
+/* family eye key: the same tile in every tool, 34 px like the other top keys, the eye 25 px inside (32 / 24 on phones) */
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn{box-sizing:border-box;width:34px;height:34px;min-width:34px;padding:0;margin:0;display:inline-grid;place-items:center;border-radius:9px;border:1px solid var(--keyline,#303135);background:var(--key,#222326);box-shadow:0 2px 0 var(--keyshadow,var(--shadow,#070708));color:inherit;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn:hover{border-color:var(--muted,#7a7b80)}
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn:active,.jb-menu-wrap>.jb-eye-btn.jb-eye-btn[aria-expanded=true]{transform:translateY(1px);background:var(--keyon,#1b1c1e);box-shadow:0 1px 0 var(--keyshadow,var(--shadow,#070708)),inset 0 1px 3px rgba(0,0,0,.45)}
+.jb-menu-wrap>.jb-eye-btn.jb-eye-btn svg{width:25px;height:25px;overflow:visible;display:block;flex:none}
+@media (max-width:600px),(hover:none) and (pointer:coarse) and (max-height:500px){.jb-menu-wrap>.jb-eye-btn.jb-eye-btn{width:32px;height:32px;min-width:32px}.jb-menu-wrap>.jb-eye-btn.jb-eye-btn svg{width:24px;height:24px}}
+/* top bar: every key 34 px tall (the family size), icon keys square; the icons are Growth's drawings */
+.header-right button{height:34px}.icon-key{width:34px}.icon-key svg{display:block}
+/* the guide on phones: 85vh is the tallest viewport on iOS (toolbars hidden), so with the toolbars showing the guide
+   ran past the visible screen and its top was cut off. Size it by the visible height (dvh), and keep the close key
+   in reach while it scrolls */
+dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+#guide .close{position:sticky;top:0;float:right;margin:-18px -18px 0 8px;z-index:2;background:var(--key);border:1px solid var(--keyline);width:32px;height:32px;padding:0;border-radius:9px}
+@media (max-width:600px){dialog{width:calc(100vw - 24px);max-width:none;padding:24px 20px}#guide .close{margin:-12px -8px 0 8px}dialog h1{font-size:22px}}
+
+.other-side{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted)}.other-side select{flex:0 1 58%;min-width:0}
+body.selecting #monitor{touch-action:none}
+
+.preset .del{position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);color:#fff;font:500 12px/1 'IBM Plex Mono',monospace;opacity:0;transition:opacity .12s}.preset:hover .del,.preset:focus-visible .del,.preset.selected .del{opacity:.9}.preset .del:hover{background:var(--accent);color:#000}@media(hover:none){.preset .del{opacity:.75}}

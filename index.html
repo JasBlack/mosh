@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* iPhone / iPad: no zoom-in when a text box or list is tapped */if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){var vm=document.querySelector("meta[name=viewport]");if(vm&&!/maximum-scale/.test(vm.content))vm.content+=",maximum-scale=1"}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://jas.black https://app.kit.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://storage.googleapis.com">
+<title>Mosh - JAS.BLACK</title><meta name="description" content="Datamosh pictures, video and live camera, all of it or just the parts you pick. Free, in your browser."><meta name="theme-color" content="#121314">
+<link rel="canonical" href="https://mosh.jas.black/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="apple-mobile-web-app-title" content="Mosh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="JAS.BLACK"><meta property="og:title" content="Mosh - JAS.BLACK"><meta property="og:description" content="Datamosh pictures, video and live camera, all of it or just the parts you pick. Free, in your browser."><meta property="og:url" content="https://mosh.jas.black/"><meta property="og:image" content="https://mosh.jas.black/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mosh: a dancing figure smeared into blocks of moving colour">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mosh - JAS.BLACK"><meta name="twitter:description" content="Datamosh pictures, video and live camera, all of it or just the parts you pick. Free, in your browser."><meta name="twitter:image" content="https://mosh.jas.black/og.png">
+<link rel="stylesheet" href="css/family.css"><link rel="stylesheet" href="css/mosh.css"></head>
+<body data-ui="dark">
+<header>
+ <div class="header-left"><div class="brandbox"><span class="brand">MOSH</span><span class="brand-ver">v0.1.0</span></div><div class="status"><span><i class="led" id="ledLive"></i>live</span><span><i class="led off" id="ledBloom"></i>bloom</span><span><i class="led off" id="ledRec"></i>rec</span></div><div id="toast" role="status" aria-live="polite"><i class="busy" aria-hidden="true"><b></b><b></b><b></b></i><span class="msg"></span></div></div>
+ <div class="transport"><button class="primary open-key" id="loadA">open image / video</button><button id="camera" class="camera-key" aria-pressed="false" title="Use your camera as the source">live cam</button><button id="record" class="record-key" title="Record what is on the stage, as you play it, until you press stop (R)"><span class="rec-dot"></span>record</button></div>
+ <div class="header-right"><button id="help" title="How to use MOSH">guide</button><button id="fullscreen" class="icon-key" title="Full screen picture (F)" aria-label="Full screen picture"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/></svg></button><button id="theme" class="icon-key" title="Light / dark" aria-label="Light / dark"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M7 .8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button><span class="jb-menu-wrap">
+  <button type="button" class="jb-eye-btn" id="jbEyeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="jbMenu" title="jas.black: updates, support">
+    <svg viewBox="4 4 56 56" aria-hidden="true">
+      <defs>
+        <linearGradient id="jbeAr" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".14" stop-color="#9a37ff"/><stop offset=".42" stop-color="#c855f5"/><stop offset=".74" stop-color="#3dfea0"/><stop offset=".95" stop-color="#74ffbb"/></linearGradient>
+        <linearGradient id="jbeIr" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".15" stop-color="#922cff"/><stop offset=".45" stop-color="#c855f5"/><stop offset=".85" stop-color="#3dfea0"/></linearGradient>
+        <radialGradient id="jbeHz" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a142ff" stop-opacity=".75"/><stop offset=".55" stop-color="#6a2cff" stop-opacity=".2"/><stop offset="1" stop-color="#6a2cff" stop-opacity="0"/></radialGradient>
+        <clipPath id="jbeAl"><path d="M20 32 Q32 20 44 32 Q32 44 20 32Z"/></clipPath>
+      </defs>
+      <circle class="jbe-glow" cx="32" cy="32" r="30" fill="url(#jbeHz)"/>
+      <g class="jbe-arms">
+        <g transform="rotate(30 32 32)"><path class="jbe-arm" d="M32 17 C30 11.5 32.5 7 36.5 7.5 C39.5 8 39.5 11.5 37 12" stroke="url(#jbeAr)" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+        <g transform="rotate(90 32 32)"><path class="jbe-arm" d="M32 17 C30 11.5 32.5 7 36.5 7.5 C39.5 8 39.5 11.5 37 12" stroke="url(#jbeAr)" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+        <g transform="rotate(150 32 32)"><path class="jbe-arm" d="M32 17 C30 11.5 32.5 7 36.5 7.5 C39.5 8 39.5 11.5 37 12" stroke="url(#jbeAr)" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+        <g transform="rotate(210 32 32)"><path class="jbe-arm" d="M32 17 C30 11.5 32.5 7 36.5 7.5 C39.5 8 39.5 11.5 37 12" stroke="url(#jbeAr)" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+        <g transform="rotate(270 32 32)"><path class="jbe-arm" d="M32 17 C30 11.5 32.5 7 36.5 7.5 C39.5 8 39.5 11.5 37 12" stroke="url(#jbeAr)" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+        <g transform="rotate(330 32 32)"><path class="jbe-arm" d="M32 17 C30 11.5 32.5 7 36.5 7.5 C39.5 8 39.5 11.5 37 12" stroke="url(#jbeAr)" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+      </g>
+      <circle cx="32" cy="32" r="14.5" fill="none" stroke="#e4dcff" stroke-opacity=".4"/>
+      <path d="M20 32 Q32 20 44 32 Q32 44 20 32Z" fill="#f1edff"/>
+      <g clip-path="url(#jbeAl)"><circle cx="32" cy="32" r="5.8" fill="url(#jbeIr)"/><circle cx="32" cy="32" r="2.6" fill="#050506"/><circle cx="34.3" cy="29.8" r="1.1" fill="#fff"/></g>
+      <path d="M20 32 Q32 20 44 32 Q32 44 20 32Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <div class="jb-menu" id="jbMenu" role="menu" hidden>
+    <div class="jb-mi jb-mi-h"><svg class="jb-ic jb-mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Stay in the loop<small>I&rsquo;ll write occasionally, when there&rsquo;s something new</small></span></div>
+    <form class="jb-pop-row" id="jbUpdForm" novalidate>
+      <input type="email" id="jbUpdMail" name="email" placeholder="your email" autocomplete="email" maxlength="254" required aria-label="Your email">
+      <button type="submit" class="jb-go" id="jbUpdGo">join</button>
+    </form>
+    <p class="jb-pop-note" id="jbUpdNote"></p>
+    <hr>
+    <a class="jb-mi" role="menuitem" href="https://ko-fi.com/jasblack" target="_blank" rel="noopener"><svg class="jb-ic jb-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></svg><span>Tip on Ko-fi<small>your support helps me build the next one</small></span></a>
+    <a class="jb-mi" role="menuitem" href="https://jas.black/" target="_blank" rel="noopener"><svg class="jb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>jas.black<small>see what else I make</small></span></a>
+  </div>
+</span></div>
+</header>
+<main>
+ <aside class="source-column">
+  <section class="panel source-panel"><div class="panel-title"><b>source</b><span>what to mosh</span></div>
+   <select id="generator" aria-label="Built-in source"><option value="dancer">demo · dancer</option><option value="orbit">demo · orbit</option><option value="blocks">demo · blocks</option></select>
+   <div class="source-secondary" id="inputB"><span class="eyebrow">input b <em id="nameB">none</em></span><div class="row"><button id="loadB">+ clip</button><button id="camB" title="Use the camera as input b">cam</button><button id="demoB" title="Use a built-in demo as input b">demo</button><button id="noneB" title="Take input b away">none</button></div>
+    <button id="cut" class="purple wide" title="Switch to input b without a clean frame: the old picture gets dragged around by the new clip (X)" disabled>cut to input b</button>
+    <div class="other-side"><span>motion comes from</span><select id="motionFrom" aria-label="Motion comes from"><option value="A">itself</option><option value="B">input b</option></select></div></div>
+   <p class="hint">or drop a picture, gif or video anywhere · nothing is uploaded</p></section>
+  <section class="panel looks-panel"><div class="panel-title"><b>look</b><span>starting points</span></div><div id="presets" class="presets"></div><p class="hint">pick a look, then tune it in the console</p></section>
+  <section class="panel memory-panel"><div class="panel-title"><b>memory</b><span>your settings</span></div><div class="row"><button id="savePatch" title="Name this look, download it and add it to your grid">save look ↓</button><button id="loadPatch" title="Open a saved look and add it to your grid">load look ↑</button></div><p class="hint">looks keep settings and colour, light and motion selections, not footage</p></section>
+  <section class="panel capture-panel"><div class="panel-title"><b>output</b><span id="outSize">1280 × 720</span></div>
+   <div class="duo"><select id="quality" aria-label="Output size"><option value="540">540p · light</option><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p · heavy</option></select><select id="shape" aria-label="Output shape"><option value="src">source shape</option><option value="9:16">9:16</option><option value="4:5">4:5</option><option value="1:1">1:1</option><option value="16:9">16:9</option></select></div>
+   <button id="savePic" title="Save the picture on the stage as a PNG (P)">save picture</button>
+   <button id="exportClip" title="Makes the video one frame at a time from the start of the clip, so nothing is skipped on a slow computer. Keeps the clip’s own sound.">export clip, every frame</button>
+   <button id="popout" title="A clean window with only the picture, for a projector, a second screen or OBS">output window</button>
+   <p id="recInfo" class="hint">record captures your moves live · export runs the clip start to end</p><div id="takes"></div></section>
+ </aside>
+ <section class="workbench">
+  <div id="monitor" class="monitor"><canvas id="output" width="1280" height="720" aria-label="Moshed picture"></canvas><canvas id="overlay" aria-hidden="true"></canvas><button id="camFlip" class="cam-flip" hidden title="Switch between the front and back camera" aria-label="Switch camera"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 7.6h3.1l1.6-2.4h8.2l1.6 2.4h3.1a1 1 0 0 1 1 1v9.8a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1V8.6a1 1 0 0 1 1-1z"/><path d="M7.9 12.2a4.3 4.3 0 0 1 7.6-1.5"/><path d="M16.1 14.6a4.3 4.3 0 0 1-7.6 1.5"/><path d="M15.7 8.5v2.3h-2.3"/><path d="M8.3 18.3V16h2.3"/><circle class="led" cx="12" cy="13.4" r="1.25"/></svg></button><div id="dropHint"><span class="drop-a">drop to mosh · picture, gif or video</span><span class="drop-b">drop as input b</span></div></div>
+  <div class="playback-row"><button id="play" class="play-key" title="Pause / resume (Space)" aria-label="Pause">❚❚</button><span id="clock">00:00</span><input id="seek" type="range" min="0" max="1" step="0.001" value="0" disabled aria-label="Seek" data-noreset><span id="duration">LIVE</span><button id="clean" title="One clean frame: the mosh starts again from here (C)">clean</button><button id="bloom" title="Hold: the same motion repeats and pixels bloom out along it (M)">hold to bloom</button><button id="bypass" aria-pressed="false" title="Show the clean source (B)">bypass</button></div>
+  <footer class="keys"><span><kbd>space</kbd> pause <kbd>C</kbd> clean <kbd>M</kbd> bloom <kbd>X</kbd> cut <kbd>B</kbd> bypass <kbd>R</kbd> record <kbd>S</kbd> selection <kbd>drag</kbd> push</span><span>right-click a setting resets it</span></footer>
+ </section>
+ <aside class="control-column"><div class="panel inspector-head"><div class="panel-title"><b>mosh console</b><button id="reset" class="mini" title="Put this look back to its own settings">reset</button></div><div class="tabs" role="tablist" aria-label="Controls"><button data-tab="mosh" class="selected" role="tab" aria-selected="true">mosh</button><button data-tab="bloom" role="tab" aria-selected="false">bloom</button><button data-tab="push" role="tab" aria-selected="false">push</button><button data-tab="mask" role="tab" aria-selected="false">mask</button></div></div><div id="controls"></div></aside>
+</main>
+<dialog id="viewer" class="viewer"><button class="close" id="closeViewer" aria-label="Close">×</button><div id="viewerBody"></div><div class="viewer-keys"><button id="viewerSave">save / share</button><button id="viewerBack">← back to MOSH</button></div></dialog>
+<dialog id="guide" aria-labelledby="gT"><button class="close" id="closeGuide" aria-label="Close guide">×</button><h1 id="gT">Take away the clean frame.<br>Let the motion paint.</h1>
+<p><strong>Start:</strong> press <strong>open image / video</strong>, drop a file anywhere, or press <strong>live cam</strong>. Pick a <strong>look</strong>, then tune it on the right. Drag on the picture to push its pixels by hand.</p>
+<h3>What it does</h3><p>Video files send one clean picture, then only what moved. Datamoshing throws the clean pictures away, so motion drags old pixels around. MOSH reads the motion of your clip in blocks and does the same thing live. <strong>New detail</strong> is the main control: at 1 the clip plays as normal, near 0 only the motion is left.</p>
+<h3>Pictures</h3><p>A still has no motion of its own. Drag on it, use the <strong>push</strong> tab, or load a clip as <strong>input b</strong> and set <em>motion comes from</em> to input b: the clip moves the picture.</p>
+<h3>Two clips</h3><p><strong>Cut to input b</strong> (X) switches clips without a clean frame: the first picture is worn by the second clip. Clips with cuts of their own melt at every cut.</p>
+<h3>Bloom</h3><p>Hold <strong>M</strong> and one moment of motion repeats, so pixels stretch out along it. The <strong>bloom</strong> tab can fire it by itself on a timer, and send a clean frame now and then.</p>
+<h3>Mosh only a part</h3><p>In the <strong>mask</strong> tab pick a tool, then click the picture. Alt-click removes. <strong>Pick colour</strong> keys a colour (click again to add shades), <strong>smart select</strong> follows the thing you click through the video, <strong>person</strong> finds people, faces, hair, skin or clothes, <strong>what moves</strong> selects by speed, and you can paint, draw a box, an oval or a lasso. Every selection is a layer: add it, cut it out, or keep only where it overlaps, and give it its own <strong>pixel size</strong>. <strong>Spill</strong> lets moshed pixels run out of the selection.</p>
+<h3>Real codec</h3><p>The <strong>engine</strong> switch sends the picture through a real video codec with its frames tampered with. It has fewer controls and more accidents.</p>
+<h3>Save</h3><p><strong>Record</strong> captures what you play, live. <strong>Export clip, every frame</strong> renders the whole clip frame by frame, with its sound. Timed blooms are in the export; moves made by hand are only in a recording.</p>
+<p><strong>MIDI:</strong> Shift + right-click a slider or a stage key, then move a control on your MIDI device. Shift + right-click again to forget it.</p>
+<p class="muted">Everything runs in your browser and nothing is uploaded. Smart select and person download a model the first time (about 50 and 30 MB).</p></dialog>
+<input type="file" id="fileA" accept="video/*,image/*,.mov,.m4v,.mkv,.avi,.webm,.gif,.webp,.apng,.avif,.heic,.heif" hidden><input type="file" id="fileB" accept="video/*,image/*,.mov,.m4v,.mkv,.avi,.webm,.gif,.webp,.apng,.avif" hidden><input type="file" id="patchFile" accept="application/json,.json" hidden>
+<script src="vendor/mp4-muxer.js"></script><script src="js/engine.js"></script><script src="js/codec.js"></script><script src="js/ai.js"></script><script src="js/media.js"></script><script src="js/looks.js"></script><script src="js/app.js"></script><script src="js/family-eye.js"></script></body></html>
