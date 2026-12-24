@@ -32,7 +32,7 @@ async function openCamera(facing = 'user') {
   const face = st.facingMode || facing; return new Source('cam', v, v.videoWidth, v.videoHeight, 'camera', { stream: s, mirror: face !== 'environment', facing: face, many });
 }
 
-// ── the built-in demos: plain canvas drawings, moving enough to mosh ──
+// ── built-in demos: the family ones are in demos.js, the three colourful ones are here ──
 const TAU = Math.PI * 2, mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 function dancer(g, W, H, t) {
   const pan = Math.sin(t * .55) * 90; g.fillStyle = '#ff5a36'; g.fillRect(0, 0, W, H);
@@ -60,7 +60,7 @@ function blocks(g, W, H, t) {
   g.fillStyle = '#efe7d6'; g.fillRect(0, 0, W, H); const C = ['#e4312b', '#1d3fbf', '#f7c21a', '#111', '#19a06b', '#f28ab2'];
   for (let i = 0; i < 22; i++) { const a = i * 2.4, sp = .5 + (i % 5) * .22, x = ((i * 173 + t * 120 * sp * (i & 1 ? 1 : -1)) % (W + 320) + W + 320) % (W + 320) - 160, y = H * (.12 + (i * .37 % .8)) + Math.sin(t * sp + a) * 46; g.save(); g.translate(x, y); g.rotate(Math.sin(t * .8 * sp + a) * .9); g.fillStyle = C[i % 6]; const s = 60 + (i * 47 % 110); if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, s * .55, 0, TAU); g.fill(); } else if (i % 3 === 1) g.fillRect(-s / 2, -s / 2, s, s); else { g.beginPath(); g.moveTo(-s * .6, s * .5); g.lineTo(s * .6, s * .5); g.lineTo(0, -s * .6); g.fill(); } g.restore(); }
 }
-const DEMOS = { dancer, orbit, blocks };
+const DEMOS = { ...window.MoshDemos, dancer, orbit, blocks };
 function demo(name, W = 1280, H = 720) { const c = mk(W, H), g = c.getContext('2d', { alpha: false }), s = new Source('demo', c, W, H, 'demo · ' + name, { demo: name, draw(t) { DEMOS[name](g, W, H, t); } }); s.draw(0); return s; }
 
 // ── clip timing ──
