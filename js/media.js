@@ -32,35 +32,9 @@ async function openCamera(facing = 'user') {
   const face = st.facingMode || facing; return new Source('cam', v, v.videoWidth, v.videoHeight, 'camera', { stream: s, mirror: face !== 'environment', facing: face, many });
 }
 
-// ── built-in demos: the family ones are in demos.js, the three colourful ones are here ──
-const TAU = Math.PI * 2, mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-function dancer(g, W, H, t) {
-  const pan = Math.sin(t * .55) * 90; g.fillStyle = '#ff5a36'; g.fillRect(0, 0, W, H);
-  const cols = ['#ffb21c', '#f4e9cd', '#1f3fd8', '#ff5a36', '#12a37a', '#f4e9cd'];
-  for (let i = -3; i < 13; i++) { g.fillStyle = cols[((i % 6) + 6) % 6]; g.beginPath(); const x = i * 130 + pan * .7; g.moveTo(x, 0); g.lineTo(x + 66, 0); g.lineTo(x - 90, H); g.lineTo(x - 156, H); g.fill(); }
-  g.fillStyle = '#ffd23c'; g.beginPath(); g.arc(W * .74 + pan * .4, H * .3, 118, 0, TAU); g.fill(); g.strokeStyle = '#e02a4f'; g.lineWidth = 12; for (let r = 24; r < 118; r += 24) { g.beginPath(); g.arc(W * .74 + pan * .4, H * .3, r, 0, TAU); g.stroke(); }
-  g.fillStyle = '#241436'; g.fillRect(0, H * .84, W, H * .16); g.fillStyle = '#7a3cff'; for (let i = -2; i < 14; i++) for (let j = 0; j < 3; j++) if ((i + j) & 1) { const y = H * .84 + j * H * .055; g.fillRect(i * 110 + pan * 1.4, y, 110, H * .055); }
-  const b = t * 4.4, X = W * .44 + Math.sin(t * 1.1) * 150, bob = Math.abs(Math.sin(b)) * 34, hipY = H * .56 - bob, lean = Math.sin(b * .5) * .2;
-  const limb = (x, y, a1, l1, a2, l2, w, c1, c2) => { const kx = x + Math.sin(a1) * l1, ky = y + Math.cos(a1) * l1, ex = kx + Math.sin(a2) * l2, ey = ky + Math.cos(a2) * l2; g.lineCap = 'round'; g.lineWidth = w; g.strokeStyle = c1; g.beginPath(); g.moveTo(x, y); g.lineTo(kx, ky); g.stroke(); g.strokeStyle = c2; g.lineWidth = w * .84; g.beginPath(); g.moveTo(kx, ky); g.lineTo(ex, ey); g.stroke(); return [ex, ey]; };
-  const s = Math.sin(b), c = Math.cos(b); const sx = X + Math.sin(lean) * -150, sy = hipY - 150;
-  limb(sx + 40, sy + 18, 1.5 + s * 1.2, 82, 2.4 + c * .9, 78, 34, '#15b3c9', '#8a4b2a');
-  let f = limb(X - 26, hipY, -.32 + s * .7, 104, -.1 - Math.max(0, s) * .9, 104, 46, '#19235e', '#19235e'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(f[0] + 12, f[1] + 8, 34, 15, 0, 0, TAU); g.fill();
-  f = limb(X + 26, hipY, .32 + s * .7, 104, .1 - Math.max(0, -s) * .9, 104, 46, '#26348a', '#26348a'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(f[0] + 12, f[1] + 8, 34, 15, 0, 0, TAU); g.fill();
-  g.save(); g.translate(X, hipY); g.rotate(-lean); g.beginPath(); g.roundRect(-58, -172, 116, 190, 40); g.clip(); g.fillStyle = '#16d0c0'; g.fillRect(-90, -200, 180, 240); g.fillStyle = '#ff3f8e'; for (let i = 0; i < 6; i++) g.fillRect(-90, -178 + i * 36, 180, 16); g.restore();
-  limb(sx - 42, sy + 18, -1.5 + c * 1.1, 82, -2.5 + s * .9, 78, 34, '#16d0c0', '#a35d36');
-  const hx = sx + s * 8, hy = sy - 46; g.fillStyle = '#a35d36'; g.beginPath(); g.ellipse(hx, hy, 41, 50, lean, 0, TAU); g.fill(); g.fillStyle = '#1a0f24'; g.beginPath(); g.arc(hx - 4, hy - 22, 47, Math.PI * .95, TAU * 1.03); g.fill(); g.beginPath(); g.arc(hx - 40, hy - 46, 22, 0, TAU); g.fill();
-  g.fillStyle = '#fff'; g.fillRect(hx - 6, hy - 6, 48, 16); g.fillStyle = '#0b0b0c'; g.fillRect(hx, hy - 3, 40, 10);
-}
-function orbit(g, W, H, t) {
-  g.fillStyle = '#0c1330'; g.fillRect(0, 0, W, H); const cx = W / 2, cy = H / 2;
-  for (let i = 0; i < 26; i++) { g.strokeStyle = `hsl(${(i * 14 + t * 34) % 360} 82% ${46 + 12 * Math.sin(i + t)}%)`; g.lineWidth = 8; g.beginPath(); g.ellipse(cx + Math.sin(t * .9 + i * .2) * 36, cy + Math.cos(t * .7 + i * .16) * 24, 24 + i * 22, 20 + i * 15, t * .3 + i * .05, 0, TAU); g.stroke(); }
-  for (const [a, r, c, d] of [[t * 1.5, 250, '#d9ff3c', 62], [t * -1.1 + 2, 360, '#ff3f6e', 44], [t * 2 + 4, 150, '#ffffff', 28]]) { const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * .66; g.fillStyle = c; g.beginPath(); g.arc(x, y, d, 0, TAU); g.fill(); g.fillStyle = '#0c133055'; g.beginPath(); g.arc(x + d * .2, y + d * .2, d * .7, 0, TAU); g.fill(); }
-}
-function blocks(g, W, H, t) {
-  g.fillStyle = '#efe7d6'; g.fillRect(0, 0, W, H); const C = ['#e4312b', '#1d3fbf', '#f7c21a', '#111', '#19a06b', '#f28ab2'];
-  for (let i = 0; i < 22; i++) { const a = i * 2.4, sp = .5 + (i % 5) * .22, x = ((i * 173 + t * 120 * sp * (i & 1 ? 1 : -1)) % (W + 320) + W + 320) % (W + 320) - 160, y = H * (.12 + (i * .37 % .8)) + Math.sin(t * sp + a) * 46; g.save(); g.translate(x, y); g.rotate(Math.sin(t * .8 * sp + a) * .9); g.fillStyle = C[i % 6]; const s = 60 + (i * 47 % 110); if (i % 3 === 0) { g.beginPath(); g.arc(0, 0, s * .55, 0, TAU); g.fill(); } else if (i % 3 === 1) g.fillRect(-s / 2, -s / 2, s, s); else { g.beginPath(); g.moveTo(-s * .6, s * .5); g.lineTo(s * .6, s * .5); g.lineTo(0, -s * .6); g.fill(); } g.restore(); }
-}
-const DEMOS = { ...window.MoshDemos, dancer, orbit, blocks };
+// ── built-in demos, drawn in demos.js ──
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const DEMOS = window.MoshDemos;
 function demo(name, W = 1280, H = 720) { const c = mk(W, H), g = c.getContext('2d', { alpha: false }), s = new Source('demo', c, W, H, 'demo · ' + name, { demo: name, draw(t) { DEMOS[name](g, W, H, t); } }); s.draw(0); return s; }
 
 // ── clip timing ──
