@@ -9,4 +9,4 @@ Static site, no build step, plain classic scripts. Part of the JAS.BLACK tool fa
 - Red is for recording only. Labels are lowercase. No emoji. No numbered steps.
 - Footer keys must match real shortcuts.
 - Bump the version in `index.html` (`.brand-ver`) and `README.md` together.
-- The green ring on a selected key is 2px and even on all four sides. Never add the dark ledge shadow to it, that hides the bottom edge.
+- The green ring on a selected key is 1.5px and even on all four sides. Never add the dark ledge shadow to it, that hides the bottom edge. Keys with a green LED (console tabs, live cam, mask layers) get no ring.

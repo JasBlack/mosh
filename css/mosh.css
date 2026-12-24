@@ -33,7 +33,6 @@ body[data-tool-busy] #monitor{cursor:progress}
 .maskstat{font-size:9px;color:var(--muted);margin:10px 0 0;line-height:1.5}
 /* selection layers */
 .layer{display:flex;align-items:center;gap:7px;height:34px;padding:0 7px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer;background:var(--well)}
-.layer.sel{border-color:var(--accent)}
 .layer .dot{width:22px;height:22px;min-width:22px;padding:0;border:0;background:none;box-shadow:none}.layer .dot::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ledoff)}.layer.live .dot::before{background:var(--accent);box-shadow:0 0 5px var(--accent)}
 .layer .nm{flex:1;min-width:0;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .layer .sw{display:flex;gap:2px}.layer .sw i{width:11px;height:11px;border-radius:3px;box-shadow:inset 0 0 0 1px #fff3}
@@ -52,7 +51,11 @@ input:not([type=range]).field{font:10px 'IBM Plex Mono',monospace;color:var(--te
  #sheetBody .control-column{display:none}
 }
 @media (hover:none) and (pointer:coarse){footer.keys{display:none}}
-/* the green ring on anything selected: 2px, the same all the way round. No ledge shadow under it, that cuts the bottom off */
-.seg button[aria-pressed=true],.tabs button.selected,.sheet-tabs button.on{border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent),0 0 0 1px var(--accent)!important}
-.toolgrid button.on,.preset.selected,.layer.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-#bypass.on{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2)}
+/* selected: an even 1.5px green ring, no ledge shadow under it (that cuts the bottom off).
+   Keys with a green LED don't get the ring: the light already says it */
+.seg button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sheet-tabs button.on,.toolgrid button.on,.preset.selected{border-color:var(--accent);box-shadow:0 0 0 .5px var(--accent)}
+#bypass.on{border-color:var(--accent2);box-shadow:0 0 0 .5px var(--accent2)}
+.tabs button.selected,.camera-key.on{border-color:var(--keyline);box-shadow:0 1px 0 var(--shadow)}
+.camera-key.on{box-shadow:0 2px 0 var(--shadow)}
+.layer.sel{border-color:var(--muted);background:var(--key)}

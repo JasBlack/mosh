@@ -1,6 +1,6 @@
 # MOSH by JAS.BLACK
 
-Version 0.1.1
+Version 0.1.2
 
 **A datamoshing instrument for pictures, video and live camera.** Mosh the whole frame, or only the colour, object, person or painted area you pick. By [JAS.BLACK](https://jas.black).
 
